@@ -1,0 +1,14 @@
+# Fichiers système macOS
+.DS_Store
+**/.DS_Store
+
+# Environnements Python
+.venv/
+**/.venv/
+
+# Secrets Supabase
+Projet_Fil_Rouge_Foret/.streamlit/secrets.toml
+
+# Fichiers Python temporaires
+__pycache__/
+*.pyc

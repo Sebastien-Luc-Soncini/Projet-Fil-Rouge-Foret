@@ -14,7 +14,7 @@ st.write("Aperçu des données brutes avant nettoyage :")
 st.dataframe(df.head(10))
 
 if st.button("Lancer le nettoyage"):
-    df_clean = clean_data(df)
+    df_clean, valeurs_imputees = clean_data(df)
 
     colonnes_supprimees = list(set(df.columns) - set(df_clean.columns))
 
@@ -34,6 +34,19 @@ if st.button("Lancer le nettoyage"):
     col3.metric("Taux de lignes supprimées", f"{pourcentage_supprime:.2f}%")
     col4.metric("Colonnes avant", len(df.columns))
     col5.metric("Colonnes après", len(df_clean.columns))
+
+    st.subheader("Valeurs manquantes remplacées par médiane")
+
+    df_imputations = valeurs_imputees[valeurs_imputees > 0].reset_index()
+
+    df_imputations.columns = ["Colonne", "Valeurs imputées"]
+
+    st.dataframe(df_imputations, use_container_width=True)
+
+    st.metric(
+        "Total des valeurs imputées",
+        int(valeurs_imputees.sum())
+    )
 
     st.subheader("Aperçu des données nettoyées")
     st.dataframe(df_clean.head(10))

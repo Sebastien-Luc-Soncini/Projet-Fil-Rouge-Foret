@@ -43,13 +43,20 @@ world_map_page = st.Page(
     icon=":material/public:"
 )
 
+account_page = st.Page(
+    "Pages/account.py",
+    title="Espace utilisateur",
+    icon=":material/account_circle:"
+)
+
 navigation = st.navigation([
     home_page,
     data_cleaning_page,
     statistical_page,
     exploration_page,
     sql_page,
-    world_map_page
+    world_map_page,
+    account_page
 ])
 
 navigation.run()

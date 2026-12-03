@@ -228,9 +228,12 @@ def clean_data(df):
         df.select_dtypes(include="number").isna().any()
     ]
 
+    # on compte les valeurs manquantes avant leur remplacement
+    valeurs_imputees = df[colonnes_manquantes].isna().sum()
+
     # on remplace les valeurs manquantes par la médiane arrondie à 2 décimales
     for colonne in colonnes_manquantes:
         mediane = round(df[colonne].median(), 2)
         df[colonne] = df[colonne].fillna(mediane)
 
-    return df
+    return df, valeurs_imputees
