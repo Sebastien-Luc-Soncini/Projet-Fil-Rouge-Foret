@@ -1,0 +1,41 @@
+
+/* =================================
+   PROJET FIL ROUGE - FORET
+   Charte graphique Nature et Foret
+   ================================= */
+
+/* Fond général */
+.stApp {
+    background-color: #FFFFFF;
+}
+
+/* Titres */
+h1, h2, h3 {
+    color: #244B35;
+}
+
+/* Menu latéral */
+[data-testid="stSidebar"] {
+    background-color: #F1F4EC;
+}
+
+/* Boutons */
+.stButton > button {
+    background-color: #244B35;
+    color: white;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Survol des boutons */
+.stButton > button:hover {
+    background-color: #6F9470;
+    color: white;
+}
+
+
+/* Centrage du titre principal */
+h1 {
+    text-align: center;
+    margin-bottom: 0.3rem !important;
+}
